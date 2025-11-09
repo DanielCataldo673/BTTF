@@ -1,0 +1,295 @@
+{
+  "movies": [
+    {
+      "id": 1,
+      "title": "Volver al Futuro",
+      "year": 1985,
+      "rating": 8.5,
+      "budget": 19000000,
+      "revenue": 381109762,
+      "overview": "El adolescente Marty McFly es accidentalmente enviado desde 1985 a 1955 en una máquina del tiempo DeLorean inventada por su amigo, el científico excéntrico Doc Emmett Brown. Al llegar, interfiere en el primer encuentro de sus padres, Lorraine y George, poniendo en peligro su propia existencia. Ahora, debe asegurarse de que se enamoren para salvar su futuro, mientras busca la manera de que Doc de 1955 lo ayude a regresar a su época.",
+      "poster": "img/pelis/vaf 1.png"
+    },
+    {
+      "id": 2,
+      "title": "Volver al Futuro II",
+      "year": 1989,
+      "rating": 7.8,
+      "budget": 40000000,
+      "revenue": 331950002,
+      "overview": "Doc Brown regresa de 2015 para llevar a Marty y a Jennifer al futuro para evitar que su hijo sea encarcelado. Sin embargo, un envejecido Biff Tannen, tras robar la máquina del tiempo, usa un almanaque deportivo para hacerse millonario en el pasado. Cuando Marty y Doc vuelven a 1985, descubren un presente distópico. Deben viajar de nuevo a 1955 para evitar que Biff se entregue el almanaque sin alterar el pasado que ya cambiaron en la primera película.",
+      "poster": "img/pelis/vaf 2.png"
+    },
+    {
+      "id": 3,
+      "title": "Volver al Futuro III",
+      "year": 1990,
+      "rating": 7.4,
+      "budget": 40000000,
+      "revenue": 244527583,
+      "overview": "Tras quedar Doc atrapado en 1885, Marty viaja al Salvaje Oeste para rescatarlo de ser asesinado por Buford 'Mad Dog' Tannen. Una vez allí, descubre que Doc se ha enamorado de la maestra Clara Clayton, lo que amenaza con impedir su regreso. Marty debe convencer a Doc de volver a su época y encontrar una forma de que el DeLorean alcance las 88 millas por hora para viajar en el tiempo, antes de que el duelo con 'Mad Dog' ponga fin a sus vidas.",
+      "poster": "img/pelis/vaf 3.png"
+    }
+  ],
+
+  "actors": [
+    {
+      "name": "Michael J. Fox",
+      "character": "Marty McFly",
+      "image": "img/actors/fox.jpeg"
+    },
+    {
+      "name": "Christopher Lloyd",
+      "character": "Dr. Emmett Brown",
+      "image": "img/actors/lloyd.webp"
+    },
+    {
+      "name": "Lea Thompson",
+      "character": "Lorraine Baines-McFly",
+      "image": "img/actors/lea.jpeg"
+    },
+    {
+      "name": "Crispin Glover",
+      "character": "George McFly",
+      "image": "img/actors/crispin.webp"
+    },
+    {
+      "name": "Thomas F. Wilson",
+      "character": "Biff Tannen",
+      "image": "img/actors/wilson.jpeg"
+    },
+    {
+      "name": "Claudia Wells",
+      "character": "Jennifer Parker",
+      "image": "img/actors/wells.jpeg"
+    },
+    {
+      "name": "James Tolkan",
+      "character": "Mr. Strickland",
+      "image": "img/actors/james.jpg"
+    },
+    {
+      "name": "Tiger (Parte I), Freddie (Parte II)",
+      "character": "Einstein (el perro)",
+      "image": "img/actors/Einstein.webp"
+    }
+  ],
+  "gallery": [
+    {
+      "id": 1,
+      "image": "img/gallery/delorean.jpg",
+      "title": "DeLorean",
+      "description": "La máquina del tiempo"
+    },
+    {
+      "id": 2,
+      "image": "img/gallery/torre.webp",
+      "title": "Torre",
+      "description": "Torre del reloj"
+    },
+    {
+      "id": 3,
+      "image": "img/gallery/eric.webp",
+      "title": "Eric Stoltz",
+      "description": "Imagen del actor Eric Stoltz caracterizando a Marty para una escena de la película Back to the Future"
+    },
+    {
+      "id": 4,
+      "image": "img/gallery/Buford.webp",
+      "title": "Buford",
+      "description": "Buford Perro Salvaje Tannen"
+    },
+    {
+      "id": 5,
+      "image": "img/gallery/Doc_Marty.webp",
+      "title": "Doc y Marty",
+      "description": "Imagen de la fotografía del Dr. Emmett Brown y Marty McFly frente al nuevo reloj del juzgado en 1885 vista en el videojuego Back to the Future: The Game."
+    },
+    {
+      "id": 6,
+      "image": "img/gallery/Torre_Eiffel.webp",
+      "title": "Torre Eiffel",
+      "description": "Imagen del Dr. Emmett Brown posando junto a la Torre Eiffel con un trozo de pollo frito. Proveniente de una de las fotos del restaurante Doc Brown's Chicken."
+    }
+  ],
+  "quizQuestions": [
+    {
+      "question": "¿Velocidad del DeLorean?",
+      "options": ["75 MPH", "88 MPH", "95 MPH", "100 MPH"],
+      "correct": 1
+    },
+    {
+      "question": "¿Año de estreno?",
+      "options": ["1984", "1985", "1986", "1987"],
+      "correct": 1
+    },
+    {
+      "question": "¿Qué componente esencial inventado por Doc Brown hace posible el viaje en el tiempo?",
+      "options": [
+        "El convertidor de energía",
+        "El condensador de flujo",
+        "El motor de plasma",
+        "El generador de fusión"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "¿Qué combustible necesitaba el DeLorean para el primer viaje?",
+      "options": [
+        "Gasolina sin plomo",
+        "Plutonio",
+        "Uranio enriquecido",
+        "Electricidad"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "¿Quién es el director de las tres películas de la trilogía?",
+      "options": [
+        "Steven Spielberg",
+        "George Lucas",
+        "Robert Zemeckis",
+        "Bob Gale"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "¿Qué personaje fue interpretado inicialmente por Eric Stoltz?",
+      "options": [
+        "Dr. Emmett Brown",
+        "George McFly",
+        "Marty McFly",
+        "Biff Tannen"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "¿A qué año viaja Marty en el primer viaje exitoso en el tiempo?",
+      "options": ["1955", "1965", "1975", "2015"],
+      "correct": 0
+    },
+    {
+      "question": "¿Qué fecha específica visita Marty en *Volver al Futuro II*?",
+      "options": [
+        "21 de octubre de 2015",
+        "5 de noviembre de 2015",
+        "12 de noviembre de 1955",
+        "26 de octubre de 1985"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "¿Cuál es el nombre original del centro comercial?",
+      "options": [
+        "Lone Pine Mall",
+        "Twin Pines Mall",
+        "Baines Mall",
+        "Hill Valley Mall"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "¿Cómo consigue Doc Brown la energía para devolver a Marty a 1985 en la primera película?",
+      "options": [
+        "Con la energía del Sol",
+        "Con un generador industrial",
+        "Con un rayo",
+        "Con el reactor de fusión"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "¿Qué nombre utiliza Marty McFly en 1885 (*Volver al Futuro III*)?",
+      "options": [
+        "Billy Zane",
+        "Clint Eastwood",
+        "Seamus McFly",
+        "Marty McFly Jr."
+      ],
+      "correct": 1
+    },
+    {
+      "question": "¿Qué actor interpreta a Biff Tannen y sus parientes?",
+      "options": [
+        "James Tolkan",
+        "Thomas F. Wilson",
+        "Crispin Glover",
+        "Marc McClure"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "¿Cuál es el nombre del perro de Doc Brown en 1985?",
+      "options": ["Copernicus", "Tesla", "Einstein", "Plutón"],
+      "correct": 2
+    },
+    {
+      "question": "En *Volver al Futuro II*, ¿qué objeto compra Biff en 2015 para cambiar el pasado?",
+      "options": [
+        "Una máquina del tiempo",
+        "Un almanaque deportivo",
+        "Un coche volador",
+        "Un holograma de tiburón"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "¿Cuál es el tema principal que toca la banda de Marty en la audición?",
+      "options": [
+        "Johnny B. Goode",
+        "Earth Angel",
+        "The Power of Love",
+        "Back in Time"
+      ],
+      "correct": 2
+    }
+  ],
+  "trivia": [
+    {
+      "title": "Rechazo inicial",
+      "description": "La película fue rechazada por más de 40 estudios antes de ser finalmente producida por Universal Pictures."
+    },
+    {
+      "title": "Eric Stoltz",
+      "description": "Fue originalmente elegido como Marty McFly y filmó durante 5 semanas antes de ser reemplazado por Michael J. Fox."
+    },
+    {
+      "title": "88 MPH",
+      "description": "La velocidad fue elegida porque se veía bien en el velocímetro digital del DeLorean y era fácil de recordar."
+    },
+    {
+      "title": "Ronald Reagan",
+      "description": "El presidente Reagan hizo referencia a la película en su discurso del Estado de la Unión de 1986."
+    },
+    {
+      "title": "La primera opción",
+      "description": "El DeLorean no fue la primera opción para la máquina del tiempo. Originalmente iba a ser un refrigerador."
+    },
+    {
+      "title": "Predicciones acertadas",
+      "description": "La segunda película predijo correctamente varios avances tecnológicos como las videoconferencias, drones y el pago sin contacto."
+    }
+  ],
+  "quotes": [
+    {
+      "character": "Doc Brown",
+      "quote": "¡Carreteras! ¿Dónde vamos no necesitamos... carreteras!"
+    },
+    {
+      "character": "Doc Brown",
+      "quote": "¡Gran Scott!"
+    },
+    {
+      "character": "Marty McFly",
+      "quote": "Esto es pesado..."
+    },
+    {
+      "character": "Doc Brown",
+      "quote": "Si pones tu mente en ello, puedes lograr cualquier cosa."
+    },
+    {
+      "character": "Doc Brown",
+      "quote": "¿Hay algún problema con la gravedad de la Tierra en el futuro?"
+    }
+  ]
+}

@@ -1,0 +1,1219 @@
+/* BLOQUE 1: RESET Y CONFIGURACIÓN BASE */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Georgia", serif;
+  background-color: #f6f6f6;
+  line-height: 1.6;
+  cursor: pointer;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Propósito: Establece la base del diseño
+    • Reset universal (*): Elimina márgenes y padding por defecto del navegador, aplica box-sizing para que el padding no aumente el tamaño total 
+    • Body: Define fuente elegante (Georgia), fondo gris claro, altura de línea legible, previene scroll horizontal 
+    • Nota curiosa: cursor: pointer en body es inusual (normalmente se usa en elementos clicables específicos)  */
+
+/* BLOQUE 2: SISTEMA DE PARTÍCULAS ANIMADAS */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #ffd700;
+  border-radius: 50%;
+  animation: float 6s infinite;
+  opacity: 0.6;
+  box-shadow: 0 0 5px #ffd700;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(-20px) translateX(10px);
+  }
+  50% {
+    transform: translateY(-10px) translateX(-10px);
+  }
+  75% {
+    transform: translateY(-30px) translateX(5px);
+  }
+}
+
+/* Propósito: Capa de efectos visuales de fondo
+    • Container de partículas: Capa fija que cubre toda la pantalla, pointer-events: none permite hacer clic a través de ella 
+    • Partículas individuales: Puntos dorados brillantes de 3x3px con efecto glow (box-shadow) 
+    • Animación float: Movimiento flotante orgánico en 4 fases durante 6 segundos, creando efecto de "energía temporal"  */
+
+/* BLOQUE 3: HEADER (Encabezado sticky) */
+
+header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-bottom: 3px solid #ffd700;
+  padding: 15px 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Propósito: Barra de navegación superior fija
+    • Header: Gradiente púrpura-violeta (colores característicos de BTTF), permanece visible al hacer scroll (sticky) 
+    • Layout: Flexbox responsive que distribuye elementos horizontalmente con espacio entre ellos 
+    • Logo: Texto grande con sombra dramática para destacar  */
+
+/* BLOQUE 4: DISPLAY DE TIEMPO (Estilo panel DeLorean) */
+
+.time-display {
+  background: #000;
+  color: #ff0000;
+  font-family: "Courier New", monospace;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-size: 18px;
+  letter-spacing: 2px;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+/* Propósito: Reloj estilo panel digital del DeLorean
+    • Estética retro: Fondo negro con texto rojo brillante y fuente monoespaciada 
+    • Efecto LED: Sombra roja que simula luz de display digital 
+    • Letter-spacing: Espaciado amplio característico de displays LCD de los 80s  */
+
+/* BLOQUE 5: BARRA DE BÚSQUEDA */
+
+.search-container {
+  position: relative;
+}
+
+.search-box {
+  padding: 8px 35px 8px 12px;
+  border: 2px solid #ffd700;
+  border-radius: 20px;
+  width: 300px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.search-box:focus {
+  outline: none;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #667eea;
+}
+
+/* Propósito: Input de búsqueda con icono integrado
+    • Container relativo: Permite posicionar el icono dentro del input 
+    • Estilo moderno: Bordes redondeados (pill-shaped), borde dorado temático 
+    • Interacción focus: Glow dorado cuando está activo (sin outline por defecto) 
+    • Icono absoluto: Posicionado verticalmente centrado en el lado derecho  */
+
+/* BLOQUE 6: LAYOUT PRINCIPAL */
+
+.container {
+  max-width: 1200px;
+  margin: 20px auto;
+  display: flex;
+  gap: 20px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.sidebar {
+  width: 240px;
+  background: #fff;
+  border: 1px solid #a7a7a7;
+  border-radius: 8px;
+  padding: 15px;
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Propósito: Estructura de dos columnas (sidebar + contenido)
+    • Container: Layout flexbox centrado con ancho máximo de 1200px 
+    • Sidebar: Columna izquierda fija de 240px, sticky que se queda visible al hacer scroll pero debajo del header (top: 100px) 
+    • height: fit-content: Solo ocupa el espacio necesario de su contenido  */
+
+/* BLOQUE 7: NAVEGACIÓN SIDEBAR */
+
+.sidebar h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #667eea;
+  border-bottom: 2px solid #667eea;
+  padding-bottom: 5px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin: 8px 0;
+}
+
+.sidebar a {
+  color: #0645ad;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s;
+  display: block;
+  padding: 3px 5px;
+  border-radius: 3px;
+}
+
+.sidebar a:hover {
+  color: #667eea;
+  background: #f0f0ff;
+  transform: translateX(5px);
+}
+
+/* Propósito: Menú de navegación estilo Wikipedia
+    • Títulos de sección: Color púrpura con línea divisoria 
+    • Links: Estilo Wikipedia (azul clásico #0645ad) 
+    • Hover interactivo: Cambia color, fondo lavanda, y se desplaza 5px a la derecha (efecto de profundidad)  */
+
+/* BLOQUE 8: BOTONES Y TEMA */
+
+.theme-toggle,
+.btn-action {
+  margin-top: 10px;
+  padding: 8px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s;
+  font-size: 13px;
+}
+
+.theme-toggle:hover,
+.btn-action:hover {
+  background: #764ba2;
+  transform: scale(1.05);
+}
+/* Propósito: Botones de acción del sidebar
+    • Estilo uniforme: Botones de ancho completo con color de marca 
+    • Hover: Cambia a violeta más oscuro y aumenta ligeramente de tamaño (scale 1.05)  */
+
+/* BLOQUE 9: SISTEMA DE LOGROS */
+
+.achievements {
+  margin-top: 15px;
+  padding: 10px;
+  background: linear-gradient(135deg, #ffe5b4, #ffd700);
+  border-radius: 8px;
+  border: 2px solid #ffd700;
+}
+
+.achievement-badge {
+  display: inline-block;
+  margin: 3px;
+  padding: 5px 8px;
+  background: white;
+  border-radius: 15px;
+  font-size: 11px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.achievement-badge.unlocked {
+  background: linear-gradient(135deg, #ffd700, #ffed4e);
+}
+/* Propósito: Visualización de logros estilo gaming
+    • Container: Fondo dorado degradado que simula premio/trofeo 
+    • Badges: Pills redondeadas blancas para logros bloqueados 
+    • Estado desbloqueado: Gradiente dorado brillante para logros obtenidos  */
+
+/* BLOQUE 10: CONTENIDO PRINCIPAL */
+
+.main-content {
+  flex: 1;
+  background: #fff;
+  border: 1px solid #a7a7a7;
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 15px;
+  border-bottom: 3px solid #667eea;
+  padding-bottom: 10px;
+  color: #667eea;
+}
+
+h2 {
+  font-size: 24px;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  color: #667eea;
+  border-left: 4px solid #ffd700;
+  padding-left: 10px;
+}
+
+h3 {
+  font-size: 18px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  color: #764ba2;
+}
+/* Propósito: Área de contenido y jerarquía de títulos
+    • Main content: Toma todo el espacio disponible (flex: 1), fondo blanco con sombra sutil 
+    • H1: Título principal grande con borde inferior grueso 
+    • H2: Subtítulos con barra izquierda dorada (estilo destacado) 
+    • H3: Títulos terciarios en violeta más oscuro  */
+
+/* BLOQUE 11: INFO BOX (Caja flotante) */
+
+.info-box {
+  float: right;
+  width: 300px;
+  border: 2px solid #667eea;
+  background: linear-gradient(135deg, #f9f9f9, #e6e6fa);
+  margin: 0 0 15px 15px;
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.info-box img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+.info-box table {
+  width: 100%;
+  font-size: 13px;
+}
+
+.info-box td {
+  padding: 5px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.info-box td:first-child {
+  font-weight: bold;
+  width: 40%;
+}
+/* Propósito: Cuadro informativo estilo Wikipedia
+    • Float right: Se posiciona a la derecha del texto con wrapping 
+    • Estilo destacado: Degradado sutil con borde púrpura 
+    • Tabla interna: Formato clave-valor donde la primera columna (etiquetas) está en negrita y ocupa 40%  */
+
+/* BLOQUE 12: GRID DE PELÍCULAS */
+
+.movie-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.movie-card {
+  border: 2px solid #667eea;
+  padding: 15px;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-radius: 10px;
+}
+
+.movie-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+}
+
+.movie-card img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+/* Propósito: Grid responsive de tarjetas de películas
+    • CSS Grid adaptativo: auto-fit crea columnas automáticamente, mínimo 280px cada una 
+    • Hover elevación: Tarjeta "flota" 10px hacia arriba con sombra dramática 
+    • Imágenes consistentes: Altura fija de 400px con object-fit: cover (recorta manteniendo proporciones)  */
+
+/* BLOQUE 13: GRID DE ACTORES */
+
+.actor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.actor-card {
+  text-align: center;
+  padding: 15px;
+  background: #f9f9f9;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.actor-card:hover {
+  border-color: #667eea;
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.actor-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #667eea;
+  margin-bottom: 10px;
+}
+/* Propósito: Galería de elenco con avatares circulares
+    • Grid más compacto: Columnas de mínimo 180px 
+    • Imágenes circulares: 120x120px con border-radius: 50% y borde púrpura 
+    • Hover zoom: Escala 1.05 (aumenta 5%) con cambio de borde  */
+
+/* BLOQUE 14: GALERÍA DE IMÁGENES */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin: 30px 0;
+}
+
+.gallery-item {
+  background: #fff;
+  border: 2px solid #667eea;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.gallery-caption {
+  padding: 15px;
+  background: #f9f9f9;
+}
+/* Propósito: Grid de imágenes con descripciones
+    • Overflow hidden: Recorta la imagen en las esquinas redondeadas 
+    • Hover elevación sutil: 5px (menos que las movie cards) 
+    • Imágenes uniformes: 250px de alto, mantienen proporción con object-fit 
+    • Caption: Sección inferior con fondo gris claro para texto descriptivo  */
+
+/* BLOQUE 15: ESTADÍSTICAS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.stat-box {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.stat-box:hover {
+  transform: scale(1.05);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 14px;
+  opacity: 0.9;
+}
+/* Propósito: Cuadros de métricas destacadas
+    • Fondo gradiente: Mismos colores de marca en degradado 
+    • Jerarquía visual: Número grande (32px) + etiqueta pequeña (14px) 
+    • Interactividad: Zoom al pasar mouse  */
+
+/* BLOQUE 16: ELEMENTOS DECORATIVOS */
+
+.quote-box {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 20px;
+  margin: 30px 0;
+  border-radius: 10px;
+  border-left: 5px solid #ffd700;
+  font-style: italic;
+}
+
+.trivia-card {
+  background: #fffacd;
+  border-left: 4px solid #ffd700;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.trivia-card::before {
+  content: "💡 ";
+  font-size: 20px;
+}
+/* Propósito: Cajas especiales para citas y curiosidades
+    • Quote box: Citas destacadas con fondo gradiente y barra dorada 
+    • Trivia: Fondo amarillo crema, emoji de bombilla automático con ::before  */
+
+/* BLOQUE 17: ASCII ART */
+
+.delorean-ascii {
+  font-family: 'Courier New', 'Consolas', monospace;
+  white-space: pre;
+  background: #000;
+  color: #0f0;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 20px 0;
+  font-size: 12px;
+  
+  /* EXTRAS OPCIONALES: */
+  text-shadow: 0 0 5px #0f0;        /* Efecto de "glow" fosforescente */
+  letter-spacing: 0.1em;            /* Simula spacing de terminales viejos */
+  line-height: 1.2;                 /* Espaciado vertical típico */
+  box-shadow: 
+      inset 0 0 30px rgba(0,255,0,0.1),  /* Brillo interno */
+      0 0 20px rgba(0,255,0,0.3);         /* Resplandor externo */
+  
+  /* Efecto de scanlines (líneas horizontales de CRT): */
+  background-image: 
+      repeating-linear-gradient(
+          0deg,
+          rgba(0, 255, 0, 0.05),
+          rgba(0, 255, 0, 0.05) 1px,
+          transparent 1px,
+          transparent 2px
+      );
+}
+/* Propósito: Contenedor para arte ASCII estilo terminal
+    • Estética hacker: Fondo negro con texto verde fosforescente 
+    • white-space: pre: Preserva espacios y saltos de línea (esencial para ASCII art) 
+    • overflow-x: auto: Permite scroll horizontal si el arte es muy ancho  */
+
+/* BLOQUE 18: VOTACIÓN */
+
+.vote-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.vote-btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.vote-btn.up {
+  background: #4caf50;
+  color: white;
+}
+
+.vote-btn.down {
+  background: #f44336;
+  color: white;
+}
+
+.vote-btn:hover {
+  transform: scale(1.1);
+}
+/* Propósito: Botones de upvote/downvote
+    • Colores semánticos: Verde para positivo, rojo para negativo 
+    • Hover feedback: Aumenta 10% de tamaño  */
+
+/* BLOQUE 19: BARRA DE PROGRESO */
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+}
+/* Propósito: Indicador visual de progreso/rating
+    • Container: Fondo gris claro, esquinas redondeadas, oculta overflow 
+    • Fill: Degradado horizontal, anima su ancho en 1 segundo, texto centrado dentro  */
+
+/* BLOQUE 20: QUIZ INTERACTIVO */
+
+.quiz-container {
+  background: #f0f0ff;
+  border: 3px solid #667eea;
+  border-radius: 15px;
+  padding: 30px;
+  margin: 30px 0;
+}
+
+.quiz-question {
+  font-size: 20px;
+  font-weight: bold;
+  color: #667eea;
+  margin-bottom: 20px;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 10px;
+}
+
+.quiz-option {
+  background: white;
+  border: 2px solid #667eea;
+  padding: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.quiz-option:hover {
+  background: #667eea;
+  color: white;
+}
+
+.quiz-option.correct {
+  background: #4caf50;
+  color: white;
+  border-color: #4caf50;
+}
+
+.quiz-option.incorrect {
+  background: #f44336;
+  color: white;
+  border-color: #f44336;
+}
+/* Propósito: Sistema de trivia con feedback visual
+    • Container: Fondo lavanda claro con borde grueso 
+    • Opciones: Grid de botones blancos que se vuelven púrpuras al hover 
+    • Estados de respuesta: Verde para correcta, rojo para incorrecta  */
+
+/* BLOQUE 21: CALCULADORA TEMÁTICA */
+
+.calculator {
+  background: #000;
+  border: 3px solid #ffd700;
+  border-radius: 15px;
+  padding: 25px;
+  margin: 30px 0;
+  color: #0f0;
+  font-family: "Courier New", monospace;
+}
+
+.calc-display {
+  background: #000;
+  border: 2px solid #0f0;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 18px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.calc-input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  background: #1a1a1a;
+  border: 2px solid #0f0;
+  color: #0f0;
+  border-radius: 5px;
+  font-family: "Courier New", monospace;
+}
+
+.calc-button {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 15px;
+  transition: all 0.3s;
+}
+/* Propósito: Calculadora de viajes temporales estilo retro-futurista
+    • Estética terminal: Negro con texto verde, borde dorado 
+    • Inputs temáticos: Fondo oscuro con borde verde fosforescente 
+    • Botón de acción: Gradiente de marca contrastando con el tema oscuro  */
+
+/* BLOQUE 22: MINI-JUEGO */
+
+.game-container {
+  background: #0f0f1e;
+  border: 3px solid #667eea;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 30px 0;
+}
+
+.game-canvas {
+  width: 100%;
+  height: 400px;
+  background: #1a1a2e;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-delorean {
+  position: absolute;
+  bottom: 20px;
+  width: 60px;
+  height: 40px;
+  transition: left 0.1s;
+}
+
+.game-delorean::before {
+  content: "🚗";
+  font-size: 40px;
+}
+
+.game-obstacle {
+  position: absolute;
+  font-size: 40px;
+  animation: fallDown 3s linear;
+}
+
+@keyframes fallDown {
+  from {
+    top: -50px;
+  }
+  to {
+    top: 450px;
+  }
+}
+/* Propósito: Área de juego de esquivar obstáculos
+    • Canvas: Área de juego de 400px de alto, posicionamiento absoluto para elementos 
+    • DeLorean: Emoji de coche controlable, transición suave de 0.1s al moverse 
+    • Obstáculos: Elementos que caen desde arriba en 3 segundos (linear timing)  */
+
+/* BLOQUE 23: CONTROLES DE JUEGO */
+
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.game-btn {
+  padding: 10px 20px;
+  background: #667eea;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.game-btn:hover {
+  background: #764ba2;
+}
+
+.game-score {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffd700;
+  margin-top: 10px;
+}
+/* Propósito: Botones y puntuación del juego
+    • Controles centrados: Flexbox con gap 
+    • Score: Texto grande dorado centrado  */
+
+/* BLOQUE 24: CUENTA REGRESIVA */
+
+.countdown {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  margin: 30px 0;
+}
+
+.countdown-timer {
+  font-size: 48px;
+  font-weight: bold;
+  font-family: "Courier New", monospace;
+}
+
+.countdown-label {
+  font-size: 18px;
+  margin-top: 10px;
+}
+/* Propósito: Contador regresivo temático
+    • Fondo degradado: Colores de marca 
+    • Timer grande: 48px en fuente monoespaciada (estilo digital)  */
+
+/* BLOQUE 25: MODAL Y LIGHTBOX */
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+}
+
+.modal-content {
+  background-color: #fefefe;
+  margin: 5% auto;
+  padding: 30px;
+  border: 3px solid #667eea;
+  width: 80%;
+  max-width: 700px;
+  border-radius: 15px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.lightbox {
+  display: none;
+  position: fixed;
+  z-index: 3000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.95);
+  justify-content: center;
+  align-items: center;
+}
+
+.lightbox-content {
+  max-width: 90%;
+  text-align: center;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 70vh;
+  border-radius: 10px;
+}
+
+.lightbox-caption {
+  color: white;
+  padding: 20px;
+  font-size: 18px;
+  margin-top: 15px;
+}
+/* Propósito: Ventanas emergentes y visor de imágenes
+    • Modal: Overlay oscuro (90% opaco), contenido centrado con scroll si es necesario 
+    • Lightbox: Overlay más oscuro (95%), z-index más alto (3000 vs 2000), centrado con flexbox 
+    • Diferencia clave: Modal para contenido variado, Lightbox específico para imágenes grandes  */
+
+/* BLOQUE 26: BOTONES DE CIERRE */
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.close:hover {
+  color: #667eea;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  color: white;
+  font-size: 40px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.lightbox-close:hover {
+  color: #ffd700;
+}
+/* Propósito: Botones de cierre para modales
+    • Close genérico: Flotante a la derecha, gris que se vuelve púrpura 
+    • Lightbox close: Posición absoluta en esquina superior derecha, blanco que se vuelve dorado, más grande (40px)  */
+
+/* BLOQUE 27: ANIMACIÓN DE CONFETTI */
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  z-index: 9999;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+/* Propósito: Partículas de celebración
+    • Elementos fijos: 10x10px, z-index máximo para estar sobre todo 
+    • Animación: Caen desde arriba (100vh), rotan 2 vueltas completas (720deg), desaparecen gradualmente 
+    • Nota: El JavaScript crea múltiples elementos con esta clase y colores aleatorios  */
+
+/* BLOQUE 28: TABLA COMPARATIVA */
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.comparison-table th {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 15px;
+  text-align: left;
+}
+
+.comparison-table td {
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+.comparison-table tr:nth-child(even) {
+  background: #f9f9f9;
+}
+/* Propósito: Tabla de datos estilizada
+    • Encabezados: Gradiente de marca con texto blanco 
+    • Celdas: Padding generoso, bordes sutiles 
+    • Filas alternas: Gris claro cada dos filas (mejora legibilidad) usando :nth-child(even)  */
+
+/* BLOQUE 29: SISTEMA DE NOTIFICACIONES */
+
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  z-index: 3000;
+  max-width: 300px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+/* Propósito: Notificaciones toast estilo Snackbar
+    • Posición fija: Esquina superior derecha 
+    • Alto z-index: Visible sobre casi todo (mismo nivel que lightbox) 
+    • Max-width: Limita ancho a 300px para que el texto se ajuste 
+    • Auto-destrucción: JavaScript las elimina después de 3s  */
+
+/* BLOQUE 30: FOOTER */
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: white;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  margin-top: 40px;
+  border-radius: 10px 10px 0 0;
+}
+/* Propósito: Pie de página
+    • Gradiente de marca: Mismo que header para consistencia 
+    • Border-radius parcial: Solo esquinas superiores redondeadas (simula conectar con el borde de la pantalla)  */
+
+/* BLOQUE 31: MODO OSCURO */
+
+body.dark-mode {
+  background-color: #1a1a1a;
+  color: #e0e0e0;
+}
+
+body.dark-mode .main-content,
+body.dark-mode .sidebar,
+body.dark-mode .info-box {
+  background-color: #2a2a2a;
+  color: #e0e0e0;
+  border-color: #444;
+}
+
+body.dark-mode .movie-card,
+body.dark-mode .actor-card,
+body.dark-mode .gallery-item {
+  background: #2a2a2a;
+}
+
+body.dark-mode .gallery-caption {
+  background: #2a2a2a;
+}
+
+body.dark-mode .gallery-caption p {
+  color: #ccc;
+}
+/* Propósito: Tema oscuro alternativo
+    • Enfoque de clase: Cuando body tiene clase dark-mode, cambia colores 
+    • Paleta oscura: 
+        ◦ #1a1a1a: Fondo principal muy oscuro 
+        ◦ #2a2a2a: Contenedores (ligeramente más claro) 
+        ◦ #e0e0e0: Texto claro 
+        ◦ #444: Bordes sutiles 
+    • Cascada: Sobrescribe estilos específicos manteniendo la estructura  */
+
+/* BLOQUE 32: SECCIÓN DELOREAN - TARJETAS DE CARACTERÍSTICAS */
+
+.delorean-feature-card {
+  background-color: #f7f7f7;
+  border-left: 5px solid #ff4500; /* Naranja eléctrico */
+  padding: 15px;
+  margin: 20px 0;
+  border-radius: 5px;
+}
+
+.delorean-feature-card ul {
+  list-style-type: "⚡ ";
+  padding-left: 20px;
+}
+/* Propósito: Tarjetas informativas sobre el DeLorean
+    • Barra lateral naranja: Color llamativo para destacar características técnicas 
+    • Viñetas personalizadas: Rayo emoji como bullet point temático 
+    • list-style-type con emoji: CSS permite usar strings como viñetas  */
+
+/* BLOQUE 33: VERSIONES DEL DELOREAN */
+
+.delorean-versions {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.version-card {
+  flex: 1;
+  min-width: 250px;
+  background-color: #e8f0fe;
+  border: 2px solid #007bff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.version-card h4 {
+  color: #007bff;
+  margin-top: 0;
+  border-bottom: 1px dashed #007bff;
+  padding-bottom: 5px;
+}
+
+.version-card ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 10px 0;
+}
+/* Propósito: Layout para diferentes versiones del coche
+    • Flexbox responsive: flex-wrap permite que las tarjetas bajen a nueva línea en pantallas pequeñas 
+    • Min-width: Garantiza que ninguna tarjeta sea más estrecha que 250px 
+    • Tema azul: Color diferenciador del resto del sitio (específico para esta sección técnica) 
+    • Border dashed: Línea punteada bajo títulos (estilo blueprint/plano técnico)  */
+
+/* BLOQUE 34: GRID DE MOMENTOS ICÓNICOS */
+
+.delorean-moments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.delorean-moments-grid .trivia-card {
+  padding: 15px;
+  background-color: #fff8e1;
+  border-left: 4px solid #f9a825;
+}
+/* Propósito: Colección de momentos destacados del DeLorean
+    • Grid compacto: Columnas de mínimo 200px 
+    • Color ámbar/crema: Evoca el color del condensador de flujo 
+    • Selector específico: Solo afecta .trivia-card dentro de este grid  */
+
+/* BLOQUE 35: MODO OSCURO - SECCIÓN DELOREAN */
+
+body.dark-mode .delorean-feature-card {
+  background-color: #2c2c2c;
+  border-left-color: #ffcc00;
+}
+
+body.dark-mode .version-card {
+  background-color: #1a1a3a;
+  border-color: #4a90e2;
+}
+
+body.dark-mode .version-card h4 {
+  color: #4a90e2;
+  border-bottom-color: #4a90e2;
+}
+
+body.dark-mode .delorean-moments-grid .trivia-card {
+  background-color: #333;
+  border-left-color: #ffd700;
+}
+/* Propósito: Adaptación de la sección DeLorean al modo oscuro
+    • Colores más brillantes: Bordes en tonos más vibrantes para contraste 
+    • Fondos oscuros: Mantienen legibilidad sin cegar al usuario 
+    • Azul oscuro: #1a1a3a tiene tinte azulado que mantiene la identidad de las version-cards  */
+
+/* BLOQUE 36: ESTILOS DE TABLA GENÉRICOS */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: Arial, sans-serif;
+}
+
+th {
+  background-color: #f0f0f0;
+  padding: 10px;
+  text-align: left;
+  border-bottom: 2px solid #ccc;
+  font-weight: bold;
+}
+
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #eee;
+  vertical-align: top;
+}
+/* Propósito: Estilos base para todas las tablas
+    • Border-collapse: Elimina espacio entre celdas (estilo moderno) 
+    • Encabezados diferenciados: Fondo gris claro con borde inferior más grueso 
+    • Celdas limpias: Bordes horizontales sutiles solo 
+    • Vertical-align top: Contenido de celdas se alinea arriba (útil para celdas con múltiples líneas)  */
+
+/* BLOQUE 37: BLOCKQUOTE*/
+blockquote {
+  border-left: 5px solid #007bff;
+  margin: 20px 0;
+  padding: 10px 15px;
+  background-color: #f9f9f9;
+  color: #555;
+  font-style: italic;
+}
+/* Propósito: Estilo para citas y datos curiosos
+    • Barra lateral azul: Indicador visual clásico de cita 
+    • Fondo sutil: Gris muy claro para distinguir del texto normal 
+    • Cursiva: Estilo tradicional para citas 
+    • Énfasis en negritas (mencionado en comentario pero no mostrado en este bloque)  */
+
+/* BLOQUE 38: RESPONSIVE (Media Queries) */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    position: static;
+  }
+  .info-box {
+    float: none;
+    width: 100%;
+    margin: 20px 0;
+  }
+}
+/* Propósito: Adaptación para pantallas pequeñas (tablets y móviles)
+    • Breakpoint 768px: Punto común donde tablets pasan a modo retrato 
+    • Layout vertical: Container cambia de flex-row a flex-column 
+    • Sidebar completo: Ancho 100%, pierde sticky (position: static) 
+    • Info-box: Pierde float, ocupa ancho completo, se integra al flujo normal 
+    • Nota: Este es el único media query, diseño mobile-first implícito en varios grids con auto-fit  */

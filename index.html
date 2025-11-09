@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <!-- Configuración de codificación UTF-8 para caracteres especiales y emojis -->
+  <meta charset="UTF-8" />
+
+  <!-- Configuración responsive: ajusta el viewport para dispositivos móviles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>Volver al Futuro - Wiki ULTRA Definitiva</title>
+
+  <!-- Enlace a la hoja de estilos CSS externa -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Ícono de la página (favicon) -->
+  <link rel="icon" href="img/delorean.ico" />
+</head>
+
+<body>
+  <!-- === CAPA DE PARTÍCULAS ANIMADAS (Fondo decorativo) === -->
+  <!-- Contenedor fijo que cubre toda la pantalla con efectos visuales -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ============================================ -->
+  <!-- HEADER: Barra de navegación superior sticky -->
+  <!-- ============================================ -->
+  <header>
+    <div class="header-content">
+      <!-- Logo con easter egg: al hacer clic en el rayo ejecuta efecto especial -->
+      <div class="logo">
+        <span class="easter-egg" onclick="playSound()">⚡</span>
+        VAF Wiki ULTRA
+      </div>
+
+      <!-- Display de tiempo estilo LED del DeLorean (se actualiza con JS) -->
+      <div class="time-display" id="timeDisplay">88 MPH</div>
+
+      <!-- Barra de búsqueda con icono -->
+      <div class="search-container">
+        <input type="text" class="search-box" id="searchBox" placeholder="Buscar..." />
+        <!-- Icono de búsqueda (también es clickeable según el JS) -->
+        <span class="search-icon">🔍</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================ -->
+  <!-- CONTAINER PRINCIPAL: Layout de dos columnas -->
+  <!-- ============================================ -->
+  <div class="container">
+    <!-- ============================================ -->
+    <!-- SIDEBAR: Menú de navegación lateral izquierdo -->
+    <!-- ============================================ -->
+    <aside class="sidebar">
+      <!-- Sección de navegación principal -->
+      <h3>📚 Navegación</h3>
+      <ul>
+        <!-- Enlaces internos que usan anclas (#) para scroll suave a secciones -->
+        <li><a href="#intro">Introducción</a></li>
+        <li><a href="#estadisticas">Estadísticas</a></li>
+        <li><a href="#trilogia">La Trilogía</a></li>
+        <li><a href="#galeria">Galería</a></li>
+        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#calculadora">Calculadora</a></li>
+        <li><a href="#juego">Mini-Juego</a></li>
+        <li><a href="#personajes">Personajes</a></li>
+        <li><a href="#actores">Actores</a></li>
+        <li><a href="#trivia">Curiosidades</a></li>
+        <li><a href="#lorean">DeLorean: Máquina del Tiempo</a></li>
+      </ul>
+
+      <!-- Herramientas interactivas -->
+      <h3>🛠️ Herramientas</h3>
+      <ul>
+        <!-- Enlaces con onclick y return false para prevenir navegación -->
+        <li>
+          <a href="#" onclick="showModal(); return false;">📊 Comparador</a>
+        </li>
+        <li>
+          <a href="#" onclick="randomFact(); return false;">🎲 Dato aleatorio</a>
+        </li>
+      </ul>
+
+      <!-- Botón para alternar tema claro/oscuro -->
+      <button class="theme-toggle" onclick="toggleTheme()">
+        🌓 Tema Oscuro
+      </button>
+
+      <!-- Botón de efecto especial (confetti + notificación) -->
+      <button class="btn-action" onclick="trigger88MPH()">⚡ 88 MPH!</button>
+
+      <!-- Sistema de logros gamificado -->
+      <div class="achievements">
+        <h3 style="text-align: center; margin-bottom: 10px">🏆 Logros</h3>
+        <!-- Contenedor dinámico que se llena con JavaScript -->
+        <div id="achievementsList"></div>
+      </div>
+
+      <!-- Contador de visitantes (simulado) -->
+      <div style="
+            margin-top: 20px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            font-size: 12px;
+          ">
+        <strong>👥 Visitantes:</strong> <span id="visitors">1,337</span>
+      </div>
+    </aside>
+
+    <!-- ============================================ -->
+    <!-- MAIN CONTENT: Contenido principal de la wiki -->
+    <!-- ============================================ -->
+    <main class="main-content">
+      <!-- === SECCIÓN: INTRODUCCIÓN === -->
+      <!-- Título principal con ID para navegación interna -->
+      <h1 id="intro">Volver al Futuro 🚗⚡</h1>
+
+      <!-- Info-box: Se llena dinámicamente con datos de la primera película -->
+      <div class="info-box" id="infoBox"></div>
+
+      <!-- Descripción general -->
+      <p>
+        <strong>Volver al Futuro</strong> es una franquicia de ciencia ficción
+        y comedia creada por Robert Zemeckis y Bob Gale.
+      </p>
+
+      <!-- Sistema de votación upvote/downvote -->
+      <div class="vote-buttons">
+        <button class="vote-btn up" onclick="vote('up')">
+          <!-- El span se actualiza dinámicamente con JavaScript -->
+          👍 Me encanta (<span id="upvotes">8847</span>)
+        </button>
+        <button class="vote-btn down" onclick="vote('down')">
+          👎 No me gusta (<span id="downvotes">12</span>)
+        </button>
+      </div>
+
+      <!-- Cuenta regresiva hasta el 21 de octubre (fecha icónica de BTTF) -->
+      <div class="countdown">
+        <h3 style="margin-bottom: 15px">
+          ⏰ Cuenta Regresiva hasta el 21 de Octubre
+        </h3>
+        <!-- Timer que se actualiza cada segundo con JavaScript -->
+        <div class="countdown-timer" id="countdownTimer">000:00:00:00</div>
+        <div class="countdown-label">Días : Horas : Minutos : Segundos</div>
+      </div>
+
+      <!-- === SECCIÓN: ESTADÍSTICAS === -->
+      <h2 id="estadisticas">📊 Estadísticas Globales</h2>
+      <!-- Grid que se genera dinámicamente con datos calculados -->
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <!-- === SECCIÓN: LA TRILOGÍA === -->
+      <h2 id="trilogia">🎬 La Trilogía Completa</h2>
+      <!-- Tarjetas de películas generadas dinámicamente desde JSON -->
+      <div id="movieCards" class="movie-cards"></div>
+
+      <!-- === SECCIÓN: GALERÍA === -->
+      <h2 id="galeria">📸 Galería de Fotos Icónicas</h2>
+      <!-- Grid de imágenes con lightbox, generado dinámicamente -->
+      <div class="gallery" id="gallery"></div>
+
+      <!-- === SECCIÓN: QUIZ INTERACTIVO === -->
+      <h2 id="quiz">🎯 Quiz Interactivo</h2>
+      <div class="quiz-container">
+        <!-- Pregunta actual del quiz -->
+        <div class="quiz-question" id="quizQuestion"></div>
+
+        <!-- Opciones de respuesta generadas dinámicamente -->
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <!-- Puntuación del quiz -->
+        <div class="quiz-score" id="quizScore"></div>
+
+        <!-- Botón "Siguiente" (oculto hasta seleccionar respuesta) -->
+        <button class="calc-button" onclick="nextQuestion()" id="nextBtn" style="display: none">
+          Siguiente
+        </button>
+
+        <!-- Botón "Reiniciar" (solo visible al terminar el quiz) -->
+        <button class="calc-button" onclick="restartQuiz()" id="restartBtn" style="display: none">
+          Reiniciar
+        </button>
+      </div>
+
+      <!-- === SECCIÓN: CALCULADORA DE VIAJES TEMPORALES === -->
+      <h2 id="calculadora">🔮 Calculadora de Viajes</h2>
+      <div class="calculator">
+        <!-- Display superior que muestra instrucciones/resultados -->
+        <div class="calc-display" id="calcDisplay">INGRESA FECHA</div>
+
+        <!-- Input de fecha (HTML5 date picker) -->
+        <input type="date" class="calc-input" id="dateInput" />
+
+        <!-- Input de distancia (no se usa actualmente en el JS) -->
+        <input type="number" class="calc-input" id="distanceInput" placeholder="Distancia (millas)" />
+
+        <!-- Botón que ejecuta el cálculo -->
+        <button class="calc-button" onclick="calculateTimeTravel()">
+          ⚡ CALCULAR
+        </button>
+
+        <!-- Display inferior que muestra los resultados -->
+        <div class="calc-display" id="calcResult"></div>
+      </div>
+
+      <!-- === SECCIÓN: MINI-JUEGO === -->
+      <h2 id="juego">🎮 Mini-Juego: Esquiva a Biff!</h2>
+      <div class="game-container">
+        <!-- Canvas del juego (área de juego de 400px de alto) -->
+        <div class="game-canvas" id="gameCanvas">
+          <!-- DeLorean controlable (emoji 🚗 agregado por CSS ::before) -->
+          <div class="game-delorean" id="delorean"></div>
+          <!-- Los obstáculos se crean dinámicamente con JavaScript -->
+        </div>
+
+        <!-- Marcador de puntos -->
+        <div class="game-score" id="gameScore">Puntos: 0</div>
+
+        <!-- Controles del juego -->
+        <div class="game-controls">
+          <!-- Botón para mover a la izquierda -->
+          <button class="game-btn" onclick="moveLeft()">⬅️</button>
+
+          <!-- Botón para iniciar/pausar juego -->
+          <button class="game-btn" onclick="startGame()" id="startGameBtn">
+            ▶️ Iniciar
+          </button>
+
+          <!-- Botón para mover a la derecha -->
+          <button class="game-btn" onclick="moveRight()">➡️</button>
+        </div>
+      </div>
+
+      <!-- === SECCIÓN: PERSONAJES === -->
+      <h2 id="personajes">🎭 Personajes</h2>
+
+      <!-- Cada personaje sigue la misma estructura: -->
+      <!-- 1. Título (h3) con el nombre -->
+      <!-- 2. Imagen con estilos inline -->
+      <!-- 3. Descripción en párrafo -->
+
+      <!-- Personaje 1: Marty McFly -->
+      <h3>Marty McFly</h3>
+      <img src="img/gallery/Marty-McFly.webp" alt="Marty McFly" style="
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            margin: 10px 0;
+          " />
+      <p>
+        Protagonista interpretado por Michael J. Fox. Adolescente amante del
+        skate y la música que accidentalmente viaja en el tiempo.
+      </p>
+
+      <!-- Personaje 2: Dr. Emmett Brown -->
+      <h3>Dr. Emmett Brown</h3>
+      <img src="img/gallery/Emmett_Brown.webp" alt="Dr. Emmett Brown" style="
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            margin: 10px 0;
+          " />
+      <p>
+        Científico excéntrico interpretado por Christopher Lloyd, inventor de
+        la máquina del tiempo, el DeLorean. Conocido por su frase "¡Gran
+        Scott!".
+      </p>
+
+      <!-- Personaje 3: Lorraine Baines-McFly -->
+      <h3>Lorraine Baines-McFly</h3>
+      <img src="img/gallery/loreine.webp" alt="Lorraine Baines-McFly" style="
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            margin: 10px 0;
+          " />
+      <p>
+        Madre de Marty McFly, interpretada por Lea Thompson. Marty debe
+        asegurarse de que sus versiones adolescentes se enamoren en 1955.
+      </p>
+
+      <!-- Personaje 4: George McFly -->
+      <h3>George McFly</h3>
+      <img src="img/gallery/George.webp" alt="George McFly" style="
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            margin: 10px 0;
+          " />
+      <p>
+        Padre de Marty McFly, interpretado por Crispin Glover. Un hombre
+        inseguro y soñador que, con ayuda de Marty, se enfrenta a Biff para
+        conquistar a Lorraine.
+      </p>
+
+      <!-- Personaje 5: Biff Tannen -->
+      <h3>Biff Tannen</h3>
+      <img src="img/gallery/Biff.webp" alt="Biff Tannen" style="
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            margin: 10px 0;
+          " />
+      <p>
+        El principal antagonista, interpretado por Thomas F. Wilson. El matón
+        de la escuela que aterroriza a George McFly, y cuyas variantes
+        temporales y familiares aparecen en toda la trilogía.
+      </p>
+
+      <!-- Personaje 6: Jennifer Parker -->
+      <h3>Jennifer Parker</h3>
+      <img src="img/gallery/Jennifer_Parker.webp" alt="Jennifer Parker" style="
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            margin: 10px 0;
+          " />
+      <p>
+        Novia de Marty McFly, interpretada por Claudia Wells (en la primera
+        película) y Elisabeth Shue (en las secuelas).
+      </p>
+
+      <!-- Personaje 7: Mr. Strickland -->
+      <h3>Mr. Strickland</h3>
+      <img src="img/gallery/Strickland.webp" alt="Mr. Strickland" style="
+            width: 200px;
+            height: 200px;
+            border-radius: 8px;
+            margin: 10px 0;
+          " />
+      <p>
+        El estricto director de la escuela de Hill Valley, interpretado por
+        James Tolkan. Siempre persigue a Marty por llegar tarde y por su
+        actitud.
+      </p>
+
+      <!-- === SECCIÓN: ACTORES === -->
+      <h2 id="actores">🎬 Elenco Principal</h2>
+      <!-- Grid generado dinámicamente con datos del JSON -->
+      <div class="actor-grid" id="actorGrid"></div>
+
+      <!-- === SECCIÓN: CURIOSIDADES === -->
+      <h2 id="trivia">🎲 Datos Curiosos</h2>
+
+      <!-- Cada trivia-card contiene un dato curioso -->
+      <!-- El emoji 💡 se agrega automáticamente con CSS ::before -->
+
+      <div class="trivia-card">
+        <strong>Rechazo inicial:</strong> Rechazada por más de 40 estudios
+        antes de ser aceptada por Universal.
+      </div>
+
+      <div class="trivia-card">
+        <strong>Eric Stoltz:</strong> Originalmente, Eric Stoltz interpretó a
+        Marty McFly durante cinco semanas, pero fue reemplazado por Michael J.
+        Fox debido a diferencias creativas.
+      </div>
+
+      <div class="trivia-card">
+        <strong>El perro Einstein:</strong> El perro del Doc Brown
+        originalmente se llamaba Shep. Fue cambiado a Einstein para enfatizar
+        la temática científica y los viajes en el tiempo.
+      </div>
+
+      <div class="trivia-card">
+        <strong>La nevera:</strong> En el borrador inicial del guion, la
+        máquina del tiempo era una nevera. La idea fue descartada porque
+        Robert Zemeckis no quería que los niños se metieran en refrigeradores
+        y quedaran atrapados.
+      </div>
+
+      <div class="trivia-card">
+        <strong>El DeLorean:</strong> El auto fue elegido como la máquina del
+        tiempo porque Robert Zemeckis y Bob Gale pensaron que un vehículo que
+        pudiera mezclarse en el tráfico normal haría que la idea de viajar en
+        el tiempo fuera más creíble.
+      </div>
+
+      <div class="trivia-card">
+        <strong>"Darth Vader":</strong> Cuando Marty se despierta en 1955
+        después de ser atropellado por su abuelo, se presenta como "Darth
+        Vader, un extraterrestre del planeta Vulcano", mezclando personajes de
+        *Star Wars* y *Star Trek*.
+      </div>
+
+      <div class="trivia-card">
+        <strong>El cameo de Huey Lewis:</strong> El cantante Huey Lewis, de la
+        banda Huey Lewis and the News (que interpreta la canción "The Power of
+        Love" en la película), hace un cameo como el juez que rechaza a la
+        banda de Marty en la audición escolar.
+      </div>
+
+      <div class="trivia-card">
+        <strong>Cambio de actriz:</strong> La actriz que interpreta a Jennifer
+        Parker en la primera película, Claudia Wells, no pudo participar en
+        las secuelas debido a una enfermedad familiar. Fue reemplazada por
+        Elisabeth Shue.
+      </div>
+
+      <div class="trivia-card">
+        <strong>El final original:</strong> El final original de la primera
+        película implicaba que Marty y Doc Brown debían robar plutonio de una
+        prueba atómica en Nevada para el viaje final a casa.
+      </div>
+
+      <div class="trivia-card">
+        <strong>George McFly en secuelas:</strong> Crispin Glover (George
+        McFly) no regresó para las secuelas por disputas salariales. Su
+        personaje aparece mediante el uso de imágenes de archivo, un doble con
+        prótesis y el actor Jeffrey Weissman.
+      </div>
+
+      <!-- === SECCIÓN: DELOREAN (Información técnica detallada) === -->
+      <h2 id="lorean">🚗⚡ DeLorean: La Máquina del Tiempo</h2>
+
+      <!-- Introducción al DeLorean -->
+      <p>
+        El <strong>DMC-12</strong>, conocido simplemente como el
+        <strong>DeLorean</strong>, es el corazón rodante de la saga
+        <em>Volver al Futuro</em>. Transformado por el Dr. Emmett Brown, este
+        auto deportivo de acero inoxidable no solo es un icono de la ciencia
+        ficción, sino el vehículo que hace posible toda la aventura temporal
+        de Marty McFly.
+      </p>
+
+      <!-- Subsección: Especificaciones técnicas -->
+      <section>
+        <h2>⚙️ Especificaciones Técnicas (Modelo 1985)</h2>
+
+        <!-- Tabla de especificaciones del DeLorean -->
+        <table border="1">
+          <thead>
+            <tr>
+              <th>Característica</th>
+              <th>Valor</th>
+              <th>Notas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Modelo Base</strong></td>
+              <td>DeLorean DMC-12</td>
+              <td>Fabricado por la DeLorean Motor Company.</td>
+            </tr>
+            <tr>
+              <td><strong>Material</strong></td>
+              <td>Acero inoxidable (Sin pintar)</td>
+              <td>Resistente y distintivo.</td>
+            </tr>
+            <tr>
+              <td><strong>Motor</strong></td>
+              <td>V6 PRV (2.85 L)</td>
+              <td>Originalmente un motor estándar.</td>
+            </tr>
+            <tr>
+              <td><strong>Velocidad de Viaje</strong></td>
+              <td><strong>88 MPH</strong> (≈ 141.6 KPH)</td>
+              <td>La velocidad crítica para iniciar el viaje.</td>
+            </tr>
+            <tr>
+              <td><strong>Sistema de Viaje</strong></td>
+              <td><strong>Condensador de Flujo</strong></td>
+              <td>El componente clave para el viaje en el tiempo.</td>
+            </tr>
+            <tr>
+              <td><strong>Potencia Requerida</strong></td>
+              <td><strong>1.21 Gigavatios</strong></td>
+              <td>
+                La cantidad de energía necesaria para activar el condensador.
+              </td>
+            </tr>
+            <tr>
+              <td><strong>Combustible Inicial</strong></td>
+              <td>Plutonio</td>
+              <td>Usado para generar los 1.21 GW.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Separador visual -->
+        <hr />
+
+        <!-- Dato curioso en blockquote -->
+        <blockquote>
+          <strong>¡Dato Curioso!</strong> El diseño de las puertas de ala de
+          gaviota ("Gull-wing doors") se mantuvo en la versión de máquina del
+          tiempo, añadiendo un factor estético dramático que Doc Brown
+          consideraba "con estilo".
+        </blockquote>
+      </section>
+
+      <!-- Subsección: Condensador de Flujo -->
+      <h3>⚛️ El Corazón del Viaje: El Condensador de Flujo</h3>
+      <div class="delorean-feature-card">
+        <p>
+          El <strong>Condensador de Flujo</strong> (<em>Flux Capacitor</em>),
+          instalado entre los asientos del DeLorean, es lo que hace posible el
+          viaje en el tiempo.
+        </p>
+        <!-- Lista con viñetas de rayos (⚡) agregadas por CSS -->
+        <ul>
+          <li>
+            <strong>Función:</strong> Crea una ruta dimensional que permite
+            que la materia viaje instantáneamente a un punto diferente en el
+            continuo espacio-tiempo.
+          </li>
+          <li>
+            <strong>Activación:</strong> Se activa justo en el instante en que
+            el vehículo alcanza la mágica velocidad de
+            <strong>88 Millas por Hora</strong>.
+          </li>
+          <li>
+            <strong>Visibilidad:</strong> Se ilumina con tres tubos
+            intermitentes en forma de 'Y' para indicar que el viaje ha
+            comenzado.
+          </li>
+        </ul>
+      </div>
+
+      <!-- Subsección: Evolución del DeLorean -->
+      <h3>🚀 Evolución a Través del Tiempo (Las Tres Versiones)</h3>
+
+      <!-- Grid de versiones del DeLorean -->
+      <!-- Usa dos clases: movie-cards (grid genérico) y delorean-versions (específico) -->
+      <div class="movie-cards delorean-versions">
+        <!-- Versión 1: Original -->
+        <div class="movie-card version-card">
+          <h4>1. Máquina Original</h4>
+          <ul>
+            <li><strong>Película:</strong> <em>Volver al Futuro I</em></li>
+            <li><strong>Energía:</strong> Plutonio.</li>
+            <li><strong>Limitación:</strong> Solo sobre ruedas.</li>
+            <li><strong>Destino:</strong> Destruido en 1885.</li>
+          </ul>
+        </div>
+
+        <!-- Versión 2: Voladora -->
+        <div class="movie-card version-card">
+          <h4>2. Versión Voladora</h4>
+          <ul>
+            <li><strong>Película:</strong> <em>Volver al Futuro II</em></li>
+            <li><strong>Energía:</strong> Mr. Fusion (Basura).</li>
+            <li><strong>Capacidad:</strong> Vuela y se cierne.</li>
+            <li>
+              <strong>Mejora:</strong> Elimina la necesidad de plutonio.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Versión 3: Tren del Tiempo -->
+        <div class="movie-card version-card">
+          <h4>3. El Tren del Tiempo</h4>
+          <ul>
+            <li><strong>Película:</strong> <em>Volver al Futuro III</em></li>
+            <li><strong>Energía:</strong> Vapor (Locomotora).</li>
+            <li><strong>Diseño:</strong> Reemplazo del auto por un tren.</li>
+            <li>
+              <strong>Significado:</strong> La máquina de viaje final de Doc.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Subsección: Momentos icónicos -->
+      <h3>💥 Momentos DeLorean Inolvidables</h3>
+
+      <!-- Grid de momentos destacados -->
+      <div class="delorean-moments-grid">
+        <div class="trivia-card">
+          <strong>El Debut</strong>
+          <p>
+            La primera prueba en el estacionamiento de Twin Pines, viajando un
+            minuto en el futuro.
+          </p>
+        </div>
+        <div class="trivia-card">
+          <strong>El Rayo</strong>
+          <p>
+            Marty canaliza un rayo para obtener 1.21 GW y volver a su tiempo.
+          </p>
+        </div>
+        <div class="trivia-card">
+          <strong>El Vuelo</strong>
+          <p>
+            El icónico despegue al final de la Parte I, prometiendo la
+            aventura futura.
+          </p>
+        </div>
+        <div class="trivia-card">
+          <strong>La Destrucción</strong>
+          <p>
+            Arrollado por el tren en 1885, marcando el final del vehículo.
+          </p>
+        </div>
+      </div>
+
+      <h2>🚗 El DeLorean</h2>
+      <div class="delorean-ascii">
+        _______________ |[ ___ ___ ]| | / \/ \ | _|_|___||___|_|_ | .-"""-. |
+        | () ///||\\\\ () | |____|||||||____| |||||||
+      </div>
+
+      <!-- === SECCIÓN: FRASES ÉPICAS === -->
+      <h2>💬 Frases Épicas</h2>
+
+      <!-- Cada quote-box contiene una cita famosa con contexto -->
+
+      <div class="quote-box">
+        <strong>Doc:</strong> "¡Carreteras! ¿Dónde vamos no necesitamos...
+        carreteras!"
+        <p class="contexto">
+          **Contexto:** Doc se lo dice a Marty justo antes de que el DeLorean
+          despegue para viajar al futuro (2015), al final de la primera
+          película.
+        </p>
+      </div>
+
+      <div class="quote-box">
+        <strong>Doc:</strong> "La forma en que yo lo veo, si vas a hacer algo,
+        hazlo con estilo."
+        <p class="contexto">
+          **Contexto:** Dicho por Doc Brown a Marty antes de que la pareja se
+          disponga a probar el DeLorean como máquina del tiempo por primera
+          vez en el estacionamiento del centro comercial.
+        </p>
+      </div>
+
+      <div class="quote-box">
+        <strong>Doc:</strong> "¡Gran Scott!"
+        <p class="contexto">
+          **Contexto:** La exclamación icónica de Doc Brown, usada
+          frecuentemente para expresar asombro, sorpresa o frustración,
+          especialmente ante un descubrimiento científico o un desastre
+          temporal.
+        </p>
+      </div>
+
+      <div class="quote-box">
+        <strong>Marty:</strong> "Espera un minuto, Doc. ¿Me estás diciendo que
+        construiste una máquina del tiempo... con un DeLorean?"
+        <p class="contexto">
+          **Contexto:** La reacción incrédula de Marty cuando Doc le revela
+          por primera vez el DeLorean modificado y explica su función en el
+          centro comercial Twin Pines.
+        </p>
+      </div>
+
+      <div class="quote-box">
+        <strong>Doc:</strong> "Tu futuro aún no está escrito. El de nadie lo
+        está. ¡Haz que sea bueno!"
+        <p class="contexto">
+          **Contexto:** Palabras de despedida de Doc a Marty y Jennifer en
+          1985 al final de la tercera película, justo antes de viajar al
+          futuro con su familia en el tren del tiempo.
+        </p>
+      </div>
+
+      <div class="quote-box">
+        <strong>Marty:</strong> "Mi nombre es Darth Vader. Soy un
+        extraterrestre del planeta Vulcano."
+        <p class="contexto">
+          **Contexto:** Marty utiliza esta identidad falsa y anacrónica cuando
+          está disfrazado en 1955, intentando convencer a su padre, George,de
+          invitar a Lorraine al baile.
+        </p>
+      </div>
+
+      <div class="quote-box">
+        <strong>Marty:</strong> "¡Esto es pesado!"
+        <p class="contexto">
+          **Contexto:** Frase recurrente de Marty, usada como sinónimo de
+          "increíble", "serio" o "complicado", y que el Doc en 1955 no
+          entiende. Un ejemplo es cuando ve al joven George McFly.
+        </p>
+      </div>
+
+      <div class="quote-box">
+        <strong>Doc:</strong> "Si mis cálculos son correctos, cuando este
+        coche alcance las 88 millas por hora... ¡verás cosas increíbles!"
+        <p class="contexto">
+          **Contexto:** Doc le dice esto a Marty durante la primera prueba del
+          DeLorean en el estacionamiento del centro comercial, anticipando las
+          maravillas del viaje en el tiempo.
+        </p>
+      </div>
+
+      <!-- ============================================ -->
+      <!-- FOOTER: Pie de página con información -->
+      <!-- ============================================ -->
+      <footer>
+        <p><strong>⚡ VAF Wiki ULTRA ⚡</strong></p>
+
+        <!-- La fecha se actualiza dinámicamente con JavaScript -->
+        <p>Modificado: <span id="lastModified"></span></p>
+
+        <p>© 2025 | Hecho con ⚡ y ❤️</p>
+      </footer>
+    </main>
+    <!-- FIN DEL MAIN CONTENT -->
+  </div>
+  <!-- FIN DEL CONTAINER PRINCIPAL -->
+
+  <!-- ============================================ -->
+  <!-- MODAL: Ventana emergente para comparador -->
+  <!-- ============================================ -->
+  <!-- display: none por defecto, se muestra con JavaScript -->
+  <div id="movieModal" class="modal">
+    <div class="modal-content">
+      <!-- Botón X para cerrar el modal -->
+      <span class="close" onclick="closeModal()">&times;</span>
+
+      <h2>📊 Comparador</h2>
+
+      <!-- Contenido dinámico del modal (tabla comparativa) -->
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- LIGHTBOX: Visor de imágenes a pantalla completa -->
+  <!-- ============================================ -->
+  <!-- display: none por defecto, se activa al hacer clic en una imagen de la galería -->
+  <div id="lightbox" class="lightbox">
+    <!-- Botón X para cerrar el lightbox -->
+    <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+
+    <div class="lightbox-content">
+      <!-- Imagen ampliada (src se cambia dinámicamente) -->
+      <img id="lightboxImg" src="" alt="" />
+
+      <!-- Caption con título y descripción de la imagen -->
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SCRIPT: Enlace al archivo JavaScript principal -->
+  <!-- ============================================ -->
+  <!-- Se carga al final para que el DOM esté completo antes de ejecutarse -->
+  <script src="js/script.js"></script>
+</body>
+
+</html>
